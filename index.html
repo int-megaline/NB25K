@@ -755,6 +755,9 @@ body.nav-lock{overflow:hidden;}
     <div class="ab-pills"><span class="pill"><span class="dot"></span>인계 예정: <span style="font-family:var(--font-mono);">2026.11</span></span>
       <span class="pill"><span class="dot"></span>업데이트 (12.07)</span></div>
     <div class="ab-btns">
+      <button class="themebtn" id="searchBtn" title="검색 (Ctrl+K 또는 /)" aria-label="대시보드 검색" aria-haspopup="dialog" aria-controls="srch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/></svg>
+      </button>
       <button class="themebtn" id="printBtn" title="대표 보고 2장 요약 PDF" aria-label="대표 보고 2장 요약 PDF" aria-haspopup="true" aria-controls="rptMenu">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8.5V3h12v5.5"/><path d="M6 17.5H4.8A1.8 1.8 0 0 1 3 15.7v-4.4A1.8 1.8 0 0 1 4.8 9.5h14.4A1.8 1.8 0 0 1 21 11.3v4.4a1.8 1.8 0 0 1-1.8 1.8H18"/><path d="M6 14.5h12V21H6v-6.5Z"/></svg>
       </button>
@@ -2945,5 +2948,147 @@ $('bkUps').innerHTML=Object.entries(ug).map(([u,a])=>{const w=a.reduce((s,x)=>s+
     window.addEventListener('resize',function(){if(m.classList.contains('open'))place();});
   }catch(e){}
 })();
+</script>
+
+<style>
+.srch{position:fixed;inset:0;z-index:10000;display:none;background:rgba(10,12,16,.38);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.srch.open{display:block}
+.srch-box{position:absolute;left:50%;top:min(9vh,80px);transform:translateX(-50%);width:min(680px,calc(100vw - 24px));max-height:min(78vh,720px);display:flex;flex-direction:column;background:var(--bg-elev);color:var(--ink);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.25);overflow:hidden;font-family:var(--font-body)}
+.srch-in{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--border-soft)}
+.srch-in svg{width:18px;height:18px;flex:0 0 auto;color:var(--ink-faint)}
+.srch-in input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 16px var(--font-body)}
+.srch-in kbd,.srch-foot kbd{font:600 10.5px var(--font-mono,monospace);padding:2px 6px;border:1px solid var(--border);border-radius:5px;color:var(--ink-faint);background:var(--bg-sunken)}
+.srch-x{border:0;background:none;color:var(--ink-faint);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+.srch-filt{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--border-soft)}
+.srch-filt button{font:600 11.5px var(--font-body);padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--bg-sunken);color:var(--ink-soft);cursor:pointer}
+.srch-filt button.on{background:var(--blue-soft);border-color:var(--blue-line);color:var(--ink)}
+.srch-filt button span{color:var(--ink-faint);font-weight:500;margin-left:3px}
+.srch-list{overflow-y:auto;padding:6px;flex:1 1 auto;overscroll-behavior:contain}
+.srch-it{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:9px 10px;border-radius:9px;cursor:pointer}
+.srch-it:hover,.srch-it.act{background:var(--blue-soft)}
+.srch-it .m{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--ink-faint);margin-bottom:3px}
+.srch-it .m b{font-weight:600;color:var(--ink-soft);background:var(--bg-sunken);border:1px solid var(--border-soft);border-radius:5px;padding:0 6px}
+.srch-it .t{font-size:13px;line-height:1.5;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.srch-it mark{background:rgba(255,214,102,.55);color:inherit;border-radius:3px;padding:0 1px}
+.srch-empty{padding:18px 12px;font-size:13px;color:var(--ink-faint);line-height:1.6}
+.srch-sug{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.srch-sug button{font:500 12px var(--font-body);padding:5px 11px;border-radius:999px;border:1px solid var(--border);background:var(--bg-sunken);color:var(--ink-soft);cursor:pointer}
+.srch-foot{display:flex;gap:12px;justify-content:space-between;padding:8px 14px;border-top:1px solid var(--border-soft);font-size:11px;color:var(--ink-faint)}
+.srch-hit{outline:2px solid #f0b429!important;outline-offset:3px;border-radius:6px;transition:outline-color .4s}
+.srch-it:focus-visible,.srch-filt button:focus-visible,.srch-sug button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media (max-width:600px){.srch-box{top:0;left:0;transform:none;width:100%;height:100%;max-height:none;border-radius:0;border:0}.srch-foot .k{display:none}}
+@media print{.srch{display:none!important}}
+</style>
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="대시보드 검색">
+  <div class="srch-box">
+    <div class="srch-in">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5.3 5.3"/></svg>
+      <input id="srchQ" type="search" placeholder="블록(H03C), 이슈, Maker, 일정, 담당자 등 검색" autocomplete="off" spellcheck="false" aria-controls="srchList">
+      <kbd class="k">Esc</kbd><button class="srch-x" id="srchX" aria-label="검색 닫기">×</button>
+    </div>
+    <div class="srch-filt" id="srchFilt"></div>
+    <div class="srch-list" id="srchList" role="listbox"></div>
+    <div class="srch-foot"><span id="srchCnt"></span><span class="k"><kbd>↑</kbd> <kbd>↓</kbd> 이동 · <kbd>Enter</kbd> 열기 · <kbd>Ctrl</kbd>+<kbd>K</kbd> 검색</span></div>
+  </div>
+</div>
+<script>
+(function(){try{
+  var ov=document.getElementById('srch'),q=document.getElementById('srchQ'),list=document.getElementById('srchList'),filt=document.getElementById('srchFilt'),cnt=document.getElementById('srchCnt');
+  var TAB={};document.querySelectorAll('.tab[data-panel]').forEach(function(t){TAB[t.dataset.panel]=t.textContent.trim();});
+  var SEL='h2,h3,.kpi,.chg-list li,.crow,.prow,.plist .prow,.barrow,.tl2-lr,.bk-row,.ap-k,p.note,.subh,.card li';
+  var idx=[],built=false,cur='all',sel=0,res=[];
+  var norm=function(t){return (t||'').replace(/\s+/g,' ').trim();};
+  var BLK=/^(DIV|LI|P|TD|TH|DT|DD|H1|H2|H3|H4|TR|UL|OL|SECTION|BUTTON|BR|DL)$/;
+  function txt(el){var out=[];(function w(n){if(n.nodeType===3){out.push(n.nodeValue);return;}if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='svg')return;var b=BLK.test(n.tagName)||n.hasAttribute('data-k')||(n.tagName==='SPAN'&&/\b(tt-box|badge-new|ptag|pdate|plabel|tl2-chg|status|dlt|pill)\b/.test(n.className));if(b)out.push(' ');for(var c=n.firstChild;c;c=c.nextSibling)w(c);if(b)out.push(' ');})(el);return norm(out.join(''));}
+  function build(){
+    idx=[];var seen=new Set();
+    document.querySelectorAll('.panel').forEach(function(p){
+      var els=p.querySelectorAll(SEL),hs=p.querySelectorAll('h2');
+      els.forEach(function(el){
+        if(el.closest('.tt-box')) return;
+        // skip if an ancestor candidate already holds it (keep the larger row, not its fragments)
+        var anc=el.parentElement&&el.parentElement.closest(SEL);
+        if(anc&&p.contains(anc)&&!/^H[23]$/.test(el.tagName)) return;
+        var t=txt(el);if(t.length<2) return;
+        var key=p.id+'|'+t;if(seen.has(key)) return;seen.add(key);
+        var sec='',h=null;
+        for(var j=0;j<hs.length;j++){if(hs[j]===el||(hs[j].compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))h=hs[j];else break;}
+        if(h&&h!==el) sec=txt(h).replace(/\s*(NEW|UPD|CHG)$/,'');
+        idx.push({p:p.id,sec:sec,t:t,el:el,h:/^H[23]$/.test(el.tagName)});
+      });
+    });
+    // blocks from the block-map
+    document.querySelectorAll('#bkMap .bk-cell[data-u]').forEach(function(c){
+      idx.push({p:'build',sec:'블록 제작 현황',t:'블록 '+c.dataset.u+' (P/C/B/S) — 배치도에서 블록별 단계·절단·제작·일정 상세 보기 · '+(c.getAttribute('aria-label')||c.title||txt(c)),el:c,blk:c.dataset.u});
+    });
+    built=true;
+  }
+  function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  function snip(t,toks){
+    var lo=t.toLowerCase(),i=lo.indexOf(toks[0]);var st=Math.max(0,i-60);var s=(st>0?'… ':'')+t.slice(st,st+240)+(t.length>st+240?' …':'');
+    var out=esc(s);toks.forEach(function(k){if(!k)return;var re=new RegExp('('+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/&/g,'&amp;')+')','gi');out=out.replace(re,'<mark>$1</mark>');});
+    return out;
+  }
+  function search(){
+    if(!built) build();
+    var raw=q.value.trim();var toks=raw.toLowerCase().split(/\s+/).filter(Boolean);
+    res=[];
+    if(toks.length){
+      var blkQ=/^[a-z]{1,2}\d{2}[pcbsg]?$/i.test(raw)?raw.toUpperCase():null;
+      idx.forEach(function(it){
+        var lo=it.t.toLowerCase();var bm=it.blk&&blkQ&&blkQ.slice(0,3)===it.blk;if(!bm&&!toks.every(function(k){return lo.indexOf(k)>-1;}))return;
+        var sc=it.h?30:0;if(bm)sc+=100;if(lo.indexOf(toks.join(' '))>-1)sc+=10;sc-=Math.min(it.t.length,600)/120;
+        res.push({it:it,sc:sc});
+      });
+      res.sort(function(a,b){return b.sc-a.sc;});
+    }
+    var by={};res.forEach(function(r){by[r.it.p]=(by[r.it.p]||0)+1;});
+    if(cur!=='all'&&!by[cur]) cur='all';
+    filt.innerHTML=toks.length?['all'].concat(Object.keys(TAB).filter(function(k){return by[k];})).map(function(k){return '<button type="button" data-f="'+k+'" class="'+(k===cur?'on':'')+'">'+(k==='all'?'전체':esc(TAB[k]))+'<span>'+(k==='all'?res.length:by[k])+'</span></button>';}).join(''):'';
+    filt.style.display=toks.length?'':'none';
+    var shown=res.filter(function(r){return cur==='all'||r.it.p===cur;}).slice(0,80);
+    sel=0;
+    if(!toks.length){
+      list.innerHTML='<div class="srch-empty">대시보드 전체(Overview·금융·설계·제작·조직도·현안 종합)의 표·카드·이슈·블록을 검색함. 여러 단어는 모두 포함된 항목만 보여줌.<div class="srch-sug">'+['Keel Laying','H03','H01','MSBD','Main Engine','Generator','Action Plan','3차 대금','WPS'].map(function(w){return '<button type="button" data-s="'+esc(w)+'">'+esc(w)+'</button>';}).join('')+'</div></div>';
+      cnt.textContent='';return;
+    }
+    if(!shown.length){list.innerHTML='<div class="srch-empty">「'+esc(raw)+'」 검색 결과 없음.</div>';cnt.textContent='0건';return;}
+    list.innerHTML=shown.map(function(r,i){var it=r.it;return '<button type="button" role="option" class="srch-it'+(i===0?' act':'')+'" data-i="'+res.indexOf(r)+'"><div class="m"><b>'+esc(TAB[it.p]||it.p)+'</b>'+(it.sec?esc(it.sec):'')+(it.blk?' · 블록 상세 열기':'')+'</div><div class="t">'+snip(it.t,toks)+'</div></button>';}).join('');
+    cnt.textContent=res.length+'건'+(res.length>80&&cur==='all'?' (상위 80건 표시)':'');
+  }
+  function go(r){
+    var it=r.it;close();
+    var tab=document.querySelector('.tab[data-panel="'+it.p+'"]');if(tab&&!tab.classList.contains('active'))tab.click();
+    setTimeout(function(){
+      var el=it.el,panel=document.getElementById(it.p);
+      var col=el.closest('details:not([open])');if(col)col.open=true;
+      if(panel&&getComputedStyle(panel).overflowY!=='visible'){var pr=panel.getBoundingClientRect(),er=el.getBoundingClientRect();panel.scrollTo({top:panel.scrollTop+er.top-pr.top-Math.max(60,pr.height/3),behavior:'smooth'});}
+      else el.scrollIntoView({behavior:'smooth',block:'center'});
+      el.classList.add('srch-hit');setTimeout(function(){el.classList.remove('srch-hit');},2600);
+      if(it.blk) setTimeout(function(){el.click();},500);
+    },it.p===(document.querySelector('.tab.active')||{}).dataset?.panel?0:380);
+  }
+  var lastFocus=null;
+  function open(v){lastFocus=document.activeElement;ov.classList.add('open');built=false;if(typeof v==='string')q.value=v;search();setTimeout(function(){q.focus();q.select();},30);}
+  function close(){ov.classList.remove('open');if(lastFocus&&lastFocus.focus)try{lastFocus.focus();}catch(e){}}
+  function move(d){var b=list.querySelectorAll('.srch-it');if(!b.length)return;b[sel].classList.remove('act');sel=(sel+d+b.length)%b.length;b[sel].classList.add('act');b[sel].scrollIntoView({block:'nearest'});}
+  document.getElementById('searchBtn').addEventListener('click',function(e){e.stopPropagation();open();});
+  document.getElementById('srchX').addEventListener('click',close);
+  ov.addEventListener('click',function(e){if(e.target===ov)close();});
+  var tmr;q.addEventListener('input',function(){clearTimeout(tmr);tmr=setTimeout(search,90);});
+  q.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();move(1);}else if(e.key==='ArrowUp'){e.preventDefault();move(-1);}
+    else if(e.key==='Enter'){e.preventDefault();var b=list.querySelectorAll('.srch-it')[sel];if(b)go(res[+b.dataset.i]);}
+    else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';search();}else close();}
+  });
+  list.addEventListener('click',function(e){var b=e.target.closest('.srch-it');if(b){go(res[+b.dataset.i]);return;}var s=e.target.closest('[data-s]');if(s){q.value=s.dataset.s;search();q.focus();}});
+  filt.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(!b)return;cur=b.dataset.f;search();q.focus();});
+  document.addEventListener('keydown',function(e){
+    if(ov.classList.contains('open')){if(e.key==='Escape')close();return;}
+    var tg=e.target,typing=tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'||tg.isContentEditable);
+    if((e.key==='k'||e.key==='K')&&(e.ctrlKey||e.metaKey)){e.preventDefault();open();}
+    else if(e.key==='/'&&!typing){e.preventDefault();open();}
+  });
+}catch(err){console.warn('search init',err);}})();
 </script>
 </body></html>
