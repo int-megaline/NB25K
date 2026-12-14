@@ -948,21 +948,34 @@ body.nav-lock{overflow:hidden;}
     </section>
 
     <section class="block">
-      <div class="grid-2">
-        <div class="card tl-card">
-          <div class="block-head" style="margin-bottom:10px;"><h2 style="font-size:16px;">부서별 설계 도면 제출 현황</h2></div>
-          <div class="barlist">
-            <div class="barrow"><div>Accom</div><div class="bt"><span style="width:87%;background:var(--green-soft);border:1px solid var(--green);"></span></div><div class="num">13 / 15 <span class="dlt up">▲2</span></div></div>
-            <div class="barrow"><div>Elec</div><div class="bt"><span style="width:11%;background:var(--red-soft);border:1px solid var(--red);"></span></div><div class="num">2 / 18</div></div>
-            <div class="barrow"><div>Gen</div><div class="bt"><span style="width:59%;background:var(--blue-soft);border:1px solid var(--blue-line);"></span></div><div class="num">13 / 22 <span class="dlt up">▲1</span></div></div>
-            <div class="barrow"><div>Hull</div><div class="bt"><span style="width:72%;background:var(--green-soft);border:1px solid var(--green);"></span></div><div class="num">18 / 25 <span class="dlt up">▲3</span></div></div>
-            <div class="barrow"><div>Mach</div><div class="bt"><span style="width:59%;background:var(--blue-soft);border:1px solid var(--blue-line);"></span></div><div class="num">19 / 32 <span class="dlt up">▲6</span></div></div>
-            <div class="barrow"><div>Outfit</div><div class="bt"><span style="width:65%;background:var(--green-soft);border:1px solid var(--green);"></span></div><div class="num">22 / 34 <span class="dlt up">▲6</span></div></div>
+      <div class="grid-2" data-pc-keep>
+        <div class="card ov-mfg">
+          <div class="block-head" style="margin-bottom:12px;"><h2 style="font-size:16px;">제작 현황 <span class="badge-new">NEW</span></h2><span class="meta">공정표 12.06주(261206) · WN49</span></div>
+          <div class="subh"><span>전체 공정 진행률</span><span style="font-weight:500;color:var(--ink-faint);">조선소 산정</span></div>
+          <div class="ovm-top"><div class="ovm-big">3.1<small>%</small></div><div class="ovm-s"><span class="dlt up">▲0.5%p</span> 전주 2.6% · Block Fab. 7.8%<br>Keel Laying 2027.01 중순(잠정) · 탑재 0</div></div>
+          <div class="barlist ovm-bars">
+            <div class="barrow"><div>Overall</div><div class="bt"><span style="width:3.1%;background:var(--blue-soft);border:1px solid var(--blue-line);"></span></div><div class="num">3.1%</div></div>
+            <div class="barrow"><div>Block Fab. <small style="color:var(--ink-faint)">40%</small></div><div class="bt"><span style="width:7.8%;background:var(--green-soft);border:1px solid var(--green-line);"></span></div><div class="num">7.8%</div></div>
+            <div class="barrow"><div>Erection <small style="color:var(--ink-faint)">30%</small></div><div class="bt"><span style="width:0%;"></span></div><div class="num">0%</div></div>
+            <div class="barrow"><div>Outfitting <small style="color:var(--ink-faint)">11%</small></div><div class="bt"><span style="width:0%;"></span></div><div class="num">0%</div></div>
           </div>
-          <p class="src">출처: <a href="https://schultemarineconcept.bs-shipmanagement.com/PlanApprovalApp/PlanApproval/ProjectOverview" target="_blank" rel="noopener">schultemarineconcept 설계도면 승인 시스템 ↗</a> (2026.11.05 조회 · 증감 = 10.08 대비)</p>
+          <div class="subh" style="margin-top:18px;"><span>블록 제작 현황</span><span style="font-weight:500;color:var(--ink-faint);">127개 블록 · 기준 12.06</span></div>
+          <div id="ovBk"><p class="note">블록 데이터 로딩 중</p></div>
+          <div class="subh" style="margin-top:18px;"><span>강재 입고 대비 Steel Cutting 진척</span><span style="font-weight:500;color:var(--ink-faint);">누계 · 톤</span></div>
+          <div class="ovm-kpis">
+            <div><b>7,309</b><small>t</small><span>강재 입고 누계 <em class="dlt up">▲233</em></span></div>
+            <div><b>2,630</b><small>t</small><span>Steel Cutting 누계 <em class="dlt up">▲39</em></span></div>
+            <div><b>36.0</b><small>%</small><span>절단 / 입고</span></div>
+          </div>
+          <div class="barlist ovm-bars" style="margin-top:10px;">
+            <div class="barrow"><div>강재 입고</div><div class="bt"><span style="width:100%;background:var(--blue-soft);border:1px solid var(--blue-line);"></span></div><div class="num">7,309t</div></div>
+            <div class="barrow"><div>Steel Cutting</div><div class="bt"><span style="width:36.0%;background:var(--green-soft);border:1px solid var(--green-line);"></span></div><div class="num">2,630t</div></div>
+          </div>
+          <div id="ovCutChart" class="ovm-chart" aria-label="강재 입고·절단 누계 추이"></div>
+          <p class="src">출처: <a href="https://drive.google.com/file/d/14TxtTriDuNJ6MRCy0KEiLl249IU22DE-/view?usp=drivesdk" target="_blank" rel="noopener">Production Progress (261206) — 02 Steel Receipt·03 Steel Cutting·06 Block Progress ↗</a> · <a href="https://drive.google.com/file/d/1lCV5vHc7tsJ1oHkjipUEppfCScEQtlvG/view?usp=drivesdk" target="_blank" rel="noopener">WN49 ↗</a> · 상세는 「제작」 탭</p>
         </div>
 
-        <div class="card tl-card">
+        <div class="card tl-card ov-90">
           <div class="block-head" style="margin-bottom:10px;"><h2 style="font-size:16px;">향후 90일 주요 일정</h2></div>
           <div class="ctable compact">
             <div class="crow" style="--cols:1.6fr .8fr .8fr;">
@@ -1329,8 +1342,8 @@ body.nav-lock{overflow:hidden;}
     </section>
 
     <section class="block">
-      <div class="card" style="padding:16px 18px;">
-        <div style="font-size:11.5px;color:var(--ink-faint);letter-spacing:.03em;text-transform:uppercase;font-family:var(--font-mono);margin-bottom:8px;">출처 (금융)</div>
+      <details class="card src-acc" id="finSrc" style="padding:14px 18px;">
+        <summary class="src-acc-h">출처 (금융) <span class="src-acc-n"></span><span class="src-acc-hint">펼치기</span></summary>
         <ol style="margin:0;padding-left:18px;font-size:11.5px;color:var(--ink-soft);line-height:1.9;">
           <li id="fn1">신조선도입금융 TermSheet_(TPI메가라인)_FINAL (26.06.29) — <a href="https://drive.google.com/file/d/1tfoVUYMrolRMozX7HsHyTwt7cuhx8B42/view?usp=drivesdk" target="_blank" rel="noopener">Google Drive ↗</a></li>
           <li id="fn2">260519 Megaline 25k Master Schedule — <a href="https://drive.google.com/file/d/1c1cwcMMP7NeKW5GWMOkomAf5v_RfjYL9/view?usp=drivesdk" target="_blank" rel="noopener">Google Drive ↗</a></li>
@@ -1346,7 +1359,7 @@ body.nav-lock{overflow:hidden;}
           <li id="fn12">25K 예산 - 실적_updated 261105.xlsx (2026.11.05 갱신) — <a href="https://drive.google.com/file/d/1xZyw_bDhrjlw20IwBDyNv501F2BHSTLF/view?usp=drivesdk" target="_blank" rel="noopener">Google Drive ↗</a> · 이전판 <a href="https://docs.google.com/spreadsheets/d/1wF55p0PC10E5cpzycGwDuL6Fop7gzjxz6yFOVszDjaU/edit" target="_blank" rel="noopener">Google Sheets (09.30) ↗</a></li>
           <li id="fn13">조선소 MOA 결과 보고 Rev.2 (2026.08.18 MOA, 건조대금 예상 추가 예산 산정 근거) — <a href="https://docs.google.com/document/d/1TfKtOX0257OwikC_7xYvURB-YYV4w3zOQv9-LcUs5sY/edit" target="_blank" rel="noopener">Google Docs ↗</a></li>
         </ol>
-      </div>
+      </details>
     </section>
   </div>
 
@@ -2844,6 +2857,10 @@ const K=[
  ['4주 내 절단 착수 대상',`${upcoming.length}<small>블록</small>`,`${[...new Set(upcoming.map(x=>x.u))].join(' · ')} · ~${md(END)}`]];
 $('bkKpis').innerHTML=K.map(([l,v,s])=>`<div class="bk-kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
 const cnt=STG.map((_,i)=>blocks.filter(x=>x.act===i).length);
+if($('ovBk')){$('ovBk').innerHTML=`<div class="ovm-kpis"><div><b>${started.length}</b><small>/ ${N}</small><span>착수 블록 (${(started.length/N*100).toFixed(1)}%)</span></div><div><b style="color:var(--red)">${late.length}</b><small>블록</small><span>계획 대비 지연</span></div><div><b>${avg(started).toFixed(1)}</b><small>%</small><span>착수 블록 평균 진행률</span></div></div>
+<div class="bk-stack" style="margin-top:10px">${cnt.map((c,i)=>c?`<div style="flex:${c};background:${SC[i]}" title="${STG[i]} ${c}"></div>`:'').join('')}</div>
+<div class="bk-legend" style="margin-top:8px;font-size:11.5px">${STG.map((s,i)=>`<span><i class="bk-sw" style="background:${SC[i]}"></i>${s} <b style="font-weight:600;color:var(--ink)">${cnt[i]}</b></span>`).join('')}</div>
+<p class="note" style="margin-top:6px">선두 H03 대조립(진행률 ${Math.min(...h3.map(x=>x.p))}~${Math.max(...h3.map(x=>x.p))}%) · 지연 유닛 ${lateUnits.slice(0,8).join('·')}${lateUnits.length>8?' 외':''}</p>`;}
 const INFO=`<div class="t">127개 블록 단계 분포</div>
  <div class="bk-stack">${cnt.map((c,i)=>c?`<div style="flex:${c};background:${SC[i]}" title="${STG[i]} ${c}">${c>=10?STG[i].replace('(절단)','')+' '+c:''}</div>`:'').join('')}</div>
  <div class="bk-legend">${STG.map((s,i)=>`<span><i class="bk-sw" style="background:${SC[i]}"></i>${s} <b style="font-weight:600;color:var(--ink)">${cnt[i]}</b></span>`).join('')}<span><i class="bk-dly"></i>계획 대비 지연</span><span><i class="bk-sw" style="border:1.5px solid var(--green)"></i>계획 대비 선행</span></div>
@@ -3166,6 +3183,34 @@ $('bkUps').innerHTML=Object.entries(ug).map(([u,a])=>{const w=a.reduce((s,x)=>s+
 
 <!-- ===== PC 가로 배치 (Landscape layout) ===== -->
 <style id="pcLayoutCss">
+/* 오버뷰 제작 현황 카드 */
+.ov-mfg .ovm-top{display:flex;align-items:flex-end;gap:14px;margin:2px 0 10px}
+.ov-mfg .ovm-big{font-family:var(--font-mono);font-size:30px;font-weight:600;line-height:1;color:var(--ink)}
+.ov-mfg .ovm-big small{font-size:14px;margin-left:2px;color:var(--ink-soft)}
+.ov-mfg .ovm-s{font-size:11.5px;color:var(--ink-soft);line-height:1.5}
+.ov-mfg .ovm-bars{gap:9px}
+.ov-mfg .ovm-bars .barrow{grid-template-columns:110px 1fr 58px}
+.ovm-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ovm-kpis>div{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--bg-elev,transparent)}
+.ovm-kpis b{font-family:var(--font-mono);font-size:19px;font-weight:600;color:var(--ink)}
+.ovm-kpis small{font-size:11px;color:var(--ink-faint);margin-left:3px}
+.ovm-kpis span{display:block;font-size:11px;color:var(--ink-faint);margin-top:2px}
+.ovm-kpis em{font-style:normal;margin-left:4px}
+.ovm-chart{margin-top:10px;position:relative}
+.ovm-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.ovm-chart .lg{display:flex;gap:12px;font-size:11px;color:var(--ink-soft);margin-top:4px}
+.ovm-chart .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+@media (max-width:560px){.ovm-kpis b{font-size:16px}.ov-mfg .ovm-bars .barrow{grid-template-columns:90px 1fr 52px}}
+/* 출처 접기 */
+details.src-acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-faint);letter-spacing:.03em;text-transform:uppercase;font-family:var(--font-mono)}
+details.src-acc>summary::-webkit-details-marker{display:none}
+details.src-acc>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+details.src-acc[open]>summary::after{transform:rotate(-135deg)}
+details.src-acc .src-acc-hint{margin-left:auto;text-transform:none;letter-spacing:0;font-family:var(--font-body)}
+details.src-acc[open] .src-acc-hint{display:none}
+details.src-acc[open]>summary{margin-bottom:8px}
+@media print{details.src-acc>ol{display:block!important}}
+/* 토글 버튼 */
 #layoutBtn{display:none}
 #layoutBtn .ic-mb{display:none}
 html.pc #layoutBtn .ic-pc{display:none}
@@ -3183,42 +3228,115 @@ html.pc #layoutBtn .ic-mb{display:block}
   html.pc .pager>.panel{padding:22px 28px calc(40px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px;align-content:start;align-items:start}
   html.pc .pager>.panel>*{min-width:0}
   html.pc .appbar .nav-fab{display:none}
+  /* 카드 내부 그리드: 자식 수만큼만 열 생성, 늘림 없음 */
+  html.pc .pager .grid-2,html.pc .pager .grid-3{align-items:start}
+  html.pc .pager .grid-2[data-n="1"],html.pc .pager .grid-3[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+  html.pc .pager .grid-3[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html.pc .tl-card .barlist,html.pc .tl-card .ctable{flex:0 0 auto;justify-content:flex-start}
+  html.pc .pager .grid-2[data-pc-keep]{align-items:stretch}
+  html.pc [data-pc-keep] .ov-90 .ctable{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+  /* 현안 탭: 분야·영향도 열 축소 → 대응 현황 확대 */
+  html.pc #issues .crow[style*="1.7fr .9fr .8fr 1.2fr"],html.pc #issues .ctable-head[style*="1.7fr .9fr .8fr 1.2fr"]{--cols:minmax(0,1.3fr) 8.2em 4.2em minmax(0,3fr)!important;column-gap:14px}
+  html.pc #issues .crow [data-k="분야"]{font-size:12px;line-height:1.35}html.pc #issues .crow [data-k="영향도"]{white-space:nowrap}
 }
 @media screen and (min-width:1400px){
-  html.pc .pager>.panel{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html.pc .pager>.panel>.pc-wide,html.pc .pager>.panel>.foot{grid-column:1/-1}
+  html.pc .pager>.panel{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:4px;row-gap:0;grid-auto-flow:row dense}
+  html.pc .pager>.panel>.pc-wide,html.pc .pager>.panel>.foot,html.pc .pc-flat>.pc-wide,html.pc .pc-flat>.grid-2>.pc-wide,html.pc .pc-flat>.grid-3>.pc-wide{grid-column:1/-1}
+  html.pc .pc-flat>p.note,html.pc .pc-flat>p.src{margin-top:-14px;margin-bottom:24px}
   html.pc .pager>.panel>section.block{margin-bottom:24px}
+  html.pc .pc-flat,html.pc .pc-flat>.grid-2,html.pc .pc-flat>.grid-3{display:contents}
+  html.pc .pc-flat>.grid-2>*,html.pc .pc-flat>.grid-3>*{margin-bottom:24px;min-width:0}
 }
-@media screen and (min-width:2000px){
+@media screen and (min-width:2100px){
   html.pc .pager>.panel{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 </style>
 <script>
+/* 오버뷰: 강재 입고·절단 누계 추이 (직선 라인 차트) */
+(function(){
+  var el=document.getElementById('ovCutChart');if(!el)return;
+  var D=[['09.06',null,47],['09.13',null,148],['09.20',null,202],['10.04',null,297],['10.11',4254,346],['10.18',4432,505],['10.25',4921,781],['11.01',5264,1362],['11.08',7076,1624],['11.15',7076,1726],['11.22',7076,2152],['11.29',7076,2591],['12.06',7309,2630]];
+  function draw(){
+    var W=Math.max(260,el.clientWidth||520),H=150,L=38,Rr=10,T=10,B=22,max=8000,n=D.length;
+    var x=function(i){return L+(W-L-Rr)*i/(n-1)},y=function(v){return T+(H-T-B)*(1-v/max)};
+    var g='';[0,2000,4000,6000,8000].forEach(function(v){g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--border)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y(v)+3.5)+'" text-anchor="end" font-size="10" fill="var(--ink-faint)">'+(v/1000)+'k</text>';});
+    D.forEach(function(d,i){if(i%2===0||i===n-1)g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--ink-faint)">'+d[0]+'</text>';});
+    function line(k,col){var pts=[],dots='';D.forEach(function(d,i){if(d[k]==null)return;pts.push(x(i)+','+y(d[k]));dots+='<circle cx="'+x(i)+'" cy="'+y(d[k])+'" r="3" fill="var(--bg-elev,#fff)" stroke="'+col+'" stroke-width="1.6"><title>'+d[0]+' · '+(k===1?'입고 누계 ':'절단 누계 ')+d[k].toLocaleString()+'t</title></circle>';});
+      return '<polyline fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="miter" points="'+pts.join(' ')+'"/>'+dots;}
+    el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img">'+g+line(1,'#8fb8e3')+line(2,'#8fcfa8')+'</svg><div class="lg"><span><i style="background:#8fb8e3"></i>강재 입고 누계</span><span><i style="background:#8fcfa8"></i>Steel Cutting 누계</span><span style="margin-left:auto;color:var(--ink-faint)">10.04 이전 입고 기록 없음</span></div>';
+  }
+  draw();var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120);});
+})();
+/* 금융 출처 접기: 각주 링크 클릭 시 자동 펼침 */
+(function(){
+  var d=document.getElementById('finSrc');if(!d)return;
+  var n=d.querySelectorAll('ol>li').length,c=d.querySelector('.src-acc-n');if(c)c.textContent='· '+n+'건';
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#fn"]');if(!a)return;var t=document.querySelector(a.getAttribute('href'));if(t&&d.contains(t)){d.open=true;setTimeout(function(){t.scrollIntoView({block:'center',behavior:'smooth'})},30);}},true);
+})();
+/* PC 가로 배치: 토글 + 메이슨리(빈 공간 없이 카드 배치) */
 (function(){
   var KEY='nb25kLayout',root=document.documentElement,btn=document.getElementById('layoutBtn');
   if(!btn)return;
-  var WIDE='.ov-intro,.chg-card,.tl2,.gantt,#gantt,.bk-map,#bkSection,#issList,#orgchart-embed,.oc-chart,.kpis,.ap-kpis,.grid-4,.grid-3,.iss-keys,.ctable-head';
-  function mark(){
-    document.querySelectorAll('.pager>.panel>*').forEach(function(el){
-      var w=el.matches('.ov-intro,#bkSection')||!!el.querySelector(WIDE)||el.parentNode.id==='orgchart'||el.parentNode.id==='issues';
-      el.classList.toggle('pc-wide',w);
-    });
+  var WIDE='.tl2,.gantt,#gantt,.bk-map,#issList,#orgchart-embed,.kpis,.ap-kpis,.grid-4,.chg-card,.iss-keys';
+  function colsOf(el){var m=(el.getAttribute('style')||'').match(/--cols:([^;]+)/);return m?m[1].trim().split(/\s+/).length:0;}
+  function isWide(el){
+    if(el.matches('.ov-intro,#bkSection,.foot'))return true;
+    var pid=el.closest('.panel')&&el.closest('.panel').id;if(pid==='orgchart'||pid==='issues')return true;
+    if(el.matches(WIDE)||el.querySelector(WIDE))return true;
+    var g=el.querySelectorAll('.grid-2,.grid-3');for(var i=0;i<g.length;i++){if(g[i].children.length>1)return true;}
+    var rows=el.querySelectorAll('.crow[style*="--cols"]');for(var j=0;j<rows.length;j++){if(colsOf(rows[j])>=5)return true;}
+    return false;
   }
+  function setup(){
+    document.querySelectorAll('.pager .grid-2,.pager .grid-3').forEach(function(g){g.setAttribute('data-n',g.children.length);});
+    document.querySelectorAll('.pager>.panel>section.block').forEach(function(sec){
+      var kids=[].filter.call(sec.children,function(c){return !c.matches('.tl-tip,script,style');});
+      var grids=kids.filter(function(c){return c.matches('.grid-2,.grid-3');});
+      var others=kids.filter(function(c){return !c.matches('.grid-2,.grid-3');});
+      var flat=grids.length===1&&!grids[0].hasAttribute('data-pc-keep')&&grids[0].children.length>1&&others.every(function(c){return c.matches('.block-head,p.note,p.src');});
+      sec.classList.toggle('pc-flat',flat);
+      if(flat){sec.classList.remove('pc-wide');others.forEach(function(c){c.classList.add('pc-wide');});
+        [].forEach.call(grids[0].children,function(c){c.classList.toggle('pc-wide',isWide(c));});}
+      else sec.classList.toggle('pc-wide',isWide(sec));
+    });
+    document.querySelectorAll('.pager>.panel>:not(section)').forEach(function(el){el.classList.toggle('pc-wide',isWide(el));});
+  }
+  function items(panel){var a=[];[].forEach.call(panel.children,function(c){
+      if(c.classList.contains('pc-flat')){[].forEach.call(c.children,function(k){if(k.matches('.grid-2,.grid-3'))[].push.apply(a,k.children);else if(!k.matches('.tl-tip,script,style'))a.push(k);});}
+      else a.push(c);});return a;}
+  function masonOn(){return root.classList.contains('pc')&&window.innerWidth>=1400;}
+  var busy=false;
+  function layout(){
+    busy=true;var on=masonOn();
+    document.querySelectorAll('.pager>.panel').forEach(function(panel){
+      var its=items(panel);
+      its.forEach(function(it){it.style.gridRowEnd='';});
+      if(!on)return;
+      its.forEach(function(it){
+        if(getComputedStyle(it).display==='none'){return;}
+        var h=it.getBoundingClientRect().height,mb=parseFloat(getComputedStyle(it).marginBottom)||0;
+        it.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+mb)/4));
+      });
+    });
+    requestAnimationFrame(function(){busy=false;});
+  }
+  var q=null;function sched(){if(busy)return;if(q)cancelAnimationFrame(q);q=requestAnimationFrame(function(){q=null;layout();});}
+  if('ResizeObserver' in window){var ro=new ResizeObserver(sched);document.querySelectorAll('.pager>.panel').forEach(function(p){items(p).forEach(function(it){ro.observe(it);});});}
+  window.addEventListener('resize',sched);
+  document.addEventListener('toggle',sched,true);
+  document.addEventListener('click',function(){setTimeout(sched,60);});
   function apply(on,save){
     root.classList.toggle('pc',on);
     btn.setAttribute('aria-pressed',on?'true':'false');
     btn.title=on?'기본(모바일) 배치로 전환':'PC 가로 배치 전환';
     if(save){try{localStorage.setItem(KEY,on?'pc':'default')}catch(e){}}
-    /* 현재 탭 위치 유지 + 차트 재계산 */
-    var pager=document.getElementById('pager'),act=document.querySelector('.pager>.panel.active')||null;
-    requestAnimationFrame(function(){
-      if(pager&&act){pager.scrollLeft=act.offsetLeft;}
-      window.dispatchEvent(new Event('resize'));
-    });
+    var pager=document.getElementById('pager'),act=document.querySelector('.pager>.panel.active');
+    requestAnimationFrame(function(){layout();if(pager&&act){pager.scrollLeft=act.offsetLeft;}window.dispatchEvent(new Event('resize'));});
   }
-  mark();
+  setup();
   var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
   apply(saved==='pc',false);
+  window.addEventListener('load',function(){setTimeout(layout,300);});
   btn.addEventListener('click',function(){apply(!root.classList.contains('pc'),true);});
 })();
 </script>
