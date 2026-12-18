@@ -103,6 +103,19 @@
 .bk-seg{position:relative;cursor:pointer}.bk-seg.hl{box-shadow:0 0 0 2px var(--ink)}
 @media(max-width:600px){.bk-tip{left:8px!important;right:8px;bottom:8px;top:auto!important;max-width:none;position:fixed;max-height:62vh;overflow:auto}}
 </style>
+<style id="lnkCardCss">
+.lnk-card{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-elev,transparent);color:var(--ink);text-decoration:none;transition:border-color .15s,background .15s}
+.lnk-card:hover{border-color:var(--blue-line);background:var(--blue-soft)}
+.lnk-ic{flex:0 0 40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--green-soft);border:1px solid var(--green-line);color:var(--ink)}
+.lnk-ic svg{width:22px;height:22px}
+.lnk-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.lnk-t{font-weight:600;font-size:14px;word-break:keep-all}
+.lnk-d{font-size:12px;color:var(--ink-soft);line-height:1.45}
+.lnk-go{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--blue);white-space:nowrap}
+.lnk-sub{font-size:11.5px;color:var(--ink-faint);margin:6px 2px 0}
+.lnk-sub a{color:var(--blue)}
+@media (max-width:560px){.lnk-card{padding:12px}.lnk-go{display:none}}
+</style>
 </head>
 <body>
 
@@ -1898,6 +1911,15 @@ body.nav-lock{overflow:hidden;}
           <div class="ap-k"><div class="l">협의중 (결정 필요)</div><div class="v" style="color:var(--amber);">2</div><div class="s">MSBD · Life Raft(CSM 변경)</div></div>
           <div class="ap-k"><div class="l">견적 대기</div><div class="v" style="color:var(--red);">1</div><div class="s">Loose Fire Fighting Appl.</div></div>
         </div>
+        <a class="lnk-card" href="https://docs.google.com/spreadsheets/d/1zTt5_dDX7oJyULf2HrdJWMpoS-j1gFh_TaqJqZRxanM/edit" target="_blank" rel="noopener">
+          <span class="lnk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3" width="17" height="18" rx="2"/><path d="M3.5 9h17M3.5 15h17M9.5 3v18"/></svg></span>
+          <span class="lnk-body">
+            <span class="lnk-t">25K_HCC_Maker_비교표_2026-12-18 R0 정리 <span class="badge-new">NEW</span></span>
+            <span class="lnk-d">계약 Maker List(SBC) vs 현재 선정 51개 항목 비교 · FIXED 패키지 선가 조정·환율·MSBD 선택 반영 합계 · 필터 기능 (Google Sheets)</span>
+          </span>
+          <span class="lnk-go">열기 ↗</span>
+        </a>
+        <div class="lnk-sub">같은 자료: <a href="https://drive.google.com/file/d/1J-bKLGISP47exQQ2xBIXgLY-e6g2iMeL/view" target="_blank" rel="noopener">PDF (A3 1장) ↗</a> · <a href="https://drive.google.com/file/d/1Nr_N_vqaRO0VzuLuZErXgbf82gIxAGg3/view" target="_blank" rel="noopener">HTML ↗</a> · <a href="https://drive.google.com/drive/folders/1o7fWAb2iVOBNF1WNhgtaTdNEdfZFtryU" target="_blank" rel="noopener">Status - Maker list 폴더 ↗</a></div>
         <div class="chg-card card" data-acc="open" style="margin-top:14px;box-shadow:none;">
           <div class="chg-head"><span class="chg-tag">금주 신조회의 안건 (12.09 공무팀)</span><span class="badge-new">NEW</span></div>
           <ul class="chg-list">
