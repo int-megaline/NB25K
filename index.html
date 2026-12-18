@@ -1334,18 +1334,26 @@ body.nav-lock{overflow:hidden;}
         <span class="meta">2026.12.18 기준 · 25K 예산-실적 관리시트(261218)</span>
       </div>
       <div class="card">
-                    <div class="ctable-head" style="--cols:1.5fr 1fr 1fr .8fr;"><div>항목</div><div>예산</div><div>실적</div><div>진행률</div></div>
-          <div class="ctable compact">
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">건조대금 (USD)</div><div data-k="예산" style="font-family:var(--font-mono);">39,725,000</div><div data-k="실적" style="font-family:var(--font-mono);">19,862,500</div><div data-k="진행률" style="font-family:var(--font-mono);">50%</div></div>
-            <div class="crow new-row" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main tt" data-k="항목" tabindex="0">└ 건조대금 예상 추가 예산 (USD) <span class="badge-new">UPD</span><span class="tt-box">「Maker 선정에 따른 비용 변동 분석 Rev.1」(2026.10.21) 기준 — Fixed Maker 조정 +29,712 (M/E 환차 Credit −247,008 · G/E 환차·가격상승 +278,000 포함) · Maker 변경 Extra +41,550 · Propeller 계약 Travel +400. 이전 표기 +285,278(MOA Rev.2 원문)에서 정정</span></div><div data-k="예산" style="font-family:var(--font-mono);color:var(--red);">+71,662 <span class="dlt eq"><s>285,278</s></span></div><div data-k="실적" style="font-family:var(--font-mono);">0</div><div data-k="진행률" style="font-family:var(--font-mono);">미집행</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">법률자문·영국/마샬 (USD)</div><div data-k="예산" style="font-family:var(--font-mono);">5,000</div><div data-k="실적" style="font-family:var(--font-mono);">5,050</div><div data-k="진행률" style="font-family:var(--font-mono);">101%</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">도면관리·SMC (USD)</div><div data-k="예산" style="font-family:var(--font-mono);">27,000</div><div data-k="실적" style="font-family:var(--font-mono);">13,500</div><div data-k="진행률" style="font-family:var(--font-mono);">50%</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main tt" data-k="항목" tabindex="0">현장관리 (USD) <span class="badge-new">UPD</span><span class="tt-box">8월 6,332 · 9월 16,613.30(ME FAT 1,513.30 포함) · 10월 15,100 · 11월 15,100(12.23 지급 예정)</span></div><div data-k="예산" style="font-family:var(--font-mono);">372,600</div><div data-k="실적" style="font-family:var(--font-mono);">53,145 <span class="dlt dn">+30,200</span></div><div data-k="진행률" style="font-family:var(--font-mono);">14.3%</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main tt" data-k="항목" tabindex="0">현지 업무지원 (KRW) <span class="badge-new">UPD</span><span class="tt-box">SECO GLOBAL TRADING(SHANGHAI) · 월 10,000,000 × 5회(08.27 · 09.17 · 10.01 · 11.01 · 12.01) — 12월분은 12월 내 지급 예정</span></div><div data-k="예산" style="font-family:var(--font-mono);">200,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">50,000,000 <span class="dlt dn">+20,000,000</span></div><div data-k="진행률" style="font-family:var(--font-mono);">25%</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">Upfront/Operating Fee (KRW)</div><div data-k="예산" style="font-family:var(--font-mono);">149,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">124,500,000</div><div data-k="진행률" style="font-family:var(--font-mono);">84%</div></div>
-            <div class="crow" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">법률자문·한국(광장) (KRW) <span class="badge-new">UPD</span></div><div data-k="예산" style="font-family:var(--font-mono);">20,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">20,350,453</div><div data-k="진행률" style="font-family:var(--font-mono);color:var(--red);">101.8%</div></div>
-            <div class="crow new-row" style="--cols:1.5fr 1fr 1fr .8fr;"><div class="main" data-k="항목">Octopus 설치비용_1 (EUR) <span class="badge-new">NEW</span></div><div data-k="예산" style="font-family:var(--font-mono);">125,000</div><div data-k="실적" style="font-family:var(--font-mono);">139,500</div><div data-k="진행률" style="font-family:var(--font-mono);color:var(--red);">111.6%</div></div>
+                    <div class="fx-tbl" id="fxBud">
+        <div class="iss-ctrl fx-ctrl">
+          <div class="tl2-filters fx-filter" style="margin-bottom:0;"><button class="tl2-filter active" data-f="all">전체 <span class="cnt"></span></button><button class="tl2-filter" data-f="USD">USD <span class="cnt"></span></button><button class="tl2-filter" data-f="KRW">KRW <span class="cnt"></span></button><button class="tl2-filter" data-f="EUR">EUR <span class="cnt"></span></button><button class="tl2-filter" data-f="over">예산 초과 <span class="cnt"></span></button></div>
+          <div class="iss-keys fx-keys" role="group" aria-label="정렬 키"><span class="ik-lab">정렬</span><button type="button" class="ik" data-k="name">항목<i></i></button><button type="button" class="ik" data-k="bud">예산<i></i></button><button type="button" class="ik" data-k="act">실적<i></i></button><button type="button" class="ik" data-k="pct">진행률<i></i></button></div>
+        </div>
+        <div class="ctable-head iss-head fx-head" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="sh" data-k="name" tabindex="0">항목<i></i></div><div>통화</div><div class="sh" data-k="bud" tabindex="0">예산<i></i></div><div class="sh" data-k="act" tabindex="0">실적<i></i></div><div class="sh" data-k="pct" tabindex="0">진행률<i></i></div><div>상태</div></div>
+          <div class="ctable compact fx-list">
+            <div class="crow fx-row" data-cur="USD" data-st="ing" data-bk="53786061000" data-ak="26893030500" data-pct="50.0" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">건조대금</div><div data-k="통화" style="font-family:var(--font-mono);">USD</div><div data-k="예산" style="font-family:var(--font-mono);">39,725,000</div><div data-k="실적" style="font-family:var(--font-mono);">19,862,500</div><div data-k="진행률" style="font-family:var(--font-mono);">50%</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행중</span></div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="none" data-bk="97027482" data-ak="0" data-pct="-1" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main tt" data-k="항목" tabindex="0">└ 건조대금 예상 추가 예산 <span class="badge-new">UPD</span><span class="tt-box">「Maker 선정에 따른 비용 변동 분석 Rev.1」(2026.10.21) 기준 — Fixed Maker 조정 +29,712 (M/E 환차 Credit −247,008 · G/E 환차·가격상승 +278,000 포함) · Maker 변경 Extra +41,550 · Propeller 계약 Travel +400. 이전 표기 +285,278(MOA Rev.2 원문)에서 정정</span></div><div data-k="통화" style="font-family:var(--font-mono);">USD</div><div data-k="예산" style="font-family:var(--font-mono);color:var(--red);">+71,662 <span class="dlt eq"><s>285,278</s></span></div><div data-k="실적" style="font-family:var(--font-mono);">0</div><div data-k="진행률" style="font-family:var(--font-mono);">미집행</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="over" data-bk="6769800" data-ak="6837498" data-pct="101.0" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">법률자문·영국/마샬</div><div data-k="통화" style="font-family:var(--font-mono);">USD</div><div data-k="예산" style="font-family:var(--font-mono);">5,000</div><div data-k="실적" style="font-family:var(--font-mono);">5,050</div><div data-k="진행률" style="font-family:var(--font-mono);">101%</div><div data-k="상태"><span class="status risk"><span class="d"></span>초과</span></div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="ing" data-bk="36556920" data-ak="18278460" data-pct="50.0" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">도면관리·SMC</div><div data-k="통화" style="font-family:var(--font-mono);">USD</div><div data-k="예산" style="font-family:var(--font-mono);">27,000</div><div data-k="실적" style="font-family:var(--font-mono);">13,500</div><div data-k="진행률" style="font-family:var(--font-mono);">50%</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행중</span></div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="ing" data-bk="504485496" data-ak="71956610" data-pct="14.3" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main tt" data-k="항목" tabindex="0">현장관리 <span class="badge-new">UPD</span><span class="tt-box">8월 6,332 · 9월 16,613.30(ME FAT 1,513.30 포함) · 10월 15,100 · 11월 15,100(12.23 지급 예정)</span></div><div data-k="통화" style="font-family:var(--font-mono);">USD</div><div data-k="예산" style="font-family:var(--font-mono);">372,600</div><div data-k="실적" style="font-family:var(--font-mono);">53,145 <span class="dlt dn">+30,200</span></div><div data-k="진행률" style="font-family:var(--font-mono);">14.3%</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행중</span></div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="ing" data-bk="200000000" data-ak="50000000" data-pct="25.0" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main tt" data-k="항목" tabindex="0">현지 업무지원 <span class="badge-new">UPD</span><span class="tt-box">SECO GLOBAL TRADING(SHANGHAI) · 월 10,000,000 × 5회(08.27 · 09.17 · 10.01 · 11.01 · 12.01) — 12월분은 12월 내 지급 예정</span></div><div data-k="통화" style="font-family:var(--font-mono);">KRW</div><div data-k="예산" style="font-family:var(--font-mono);">200,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">50,000,000 <span class="dlt dn">+20,000,000</span></div><div data-k="진행률" style="font-family:var(--font-mono);">25%</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행중</span></div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="ing" data-bk="149000000" data-ak="124500000" data-pct="83.6" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">Upfront/Operating Fee</div><div data-k="통화" style="font-family:var(--font-mono);">KRW</div><div data-k="예산" style="font-family:var(--font-mono);">149,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">124,500,000</div><div data-k="진행률" style="font-family:var(--font-mono);">84%</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행중</span></div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="over" data-bk="20000000" data-ak="20350453" data-pct="101.8" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">법률자문·한국(광장) <span class="badge-new">UPD</span></div><div data-k="통화" style="font-family:var(--font-mono);">KRW</div><div data-k="예산" style="font-family:var(--font-mono);">20,000,000</div><div data-k="실적" style="font-family:var(--font-mono);">20,350,453</div><div data-k="진행률" style="font-family:var(--font-mono);color:var(--red);">101.8%</div><div data-k="상태"><span class="status risk"><span class="d"></span>초과</span></div></div>
+            <div class="crow fx-row" data-cur="EUR" data-st="over" data-bk="192783750" data-ak="215146665" data-pct="111.6" style="--cols:1.6fr .55fr 1fr 1fr .65fr .7fr;"><div class="main" data-k="항목">Octopus 설치비용_1 <span class="badge-new">NEW</span></div><div data-k="통화" style="font-family:var(--font-mono);">EUR</div><div data-k="예산" style="font-family:var(--font-mono);">125,000</div><div data-k="실적" style="font-family:var(--font-mono);">139,500</div><div data-k="진행률" style="font-family:var(--font-mono);color:var(--red);">111.6%</div><div data-k="상태"><span class="status risk"><span class="d"></span>초과</span></div></div>
           </div>
+          <div class="fx-empty">해당 항목 없음</div>
+          <p class="note fx-sortnote" style="margin-top:8px;">예산·실적 정렬은 원화 환산 기준(USD 1,353.96 · EUR 1,542.27, 2026.09.27)으로 비교함</p>
+        </div>
           <details class="note-acc"><summary class="note-acc-h">상세 내용 · 출처<span class="note-acc-hint">펼치기</span></summary>
           <p class="note">건조대금 예상 추가 예산은 「Maker 선정에 따른 비용 변동 분석 Rev.1」(10.21) 기준 USD +71,662로 확정 반영함 (정산 기준일에 따라 변동 가능) — 반영 시 건조대금 예산은 USD 39,725,000 → 39,796,662 (+0.18%)로 증가 예상 · 261218 시트 실적에는 SMC 11월분(USD 15,100, 12.23 지급 예정)·현지 업무지원 12월분(₩10,000,000, 12월 내 지급 예정) 선반영 · Octopus 장비·DB(EUR +14,500)·법률자문 광장(₩+350,453) 예산 초과 — 환차분은 결제 시점 환율에 따라 변동 가능, MSBD 견적 미확정 · 사업타당성 보고서(회계법인 창천)는 해진공 부담으로 당사 예산 비집계 · 현장관리는 초기 단계로 진행률 낮음 — 향후 월별 집행 예정</p>
           <p class="src">출처: <sup class="fn"><a href="#fn12" style="color:inherit;text-decoration:none;">12</a></sup><sup class="fn"><a href="#fn13" style="color:inherit;text-decoration:none;">13</a></sup></p>
@@ -1437,19 +1445,27 @@ body.nav-lock{overflow:hidden;}
         <span class="meta">Delivery 전후 집행 예정 · Octopus 장비·DB 집행(261218)</span>
       </div>
       <div class="card">
-        <div class="ctable-head" style="--cols:1.6fr 1fr 1.3fr;"><div>항목</div><div>금액</div><div>비고</div></div>
-        <div class="ctable">
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">인수의장 요원비용 (인수점검+시운전)</div><div data-k="금액" style="font-family:var(--font-mono);">₩77,466,800</div><div data-k="비고">인수요원</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">인수의장 요원비용 (인수점검+시운전)</div><div data-k="금액" style="font-family:var(--font-mono);">USD 21,440</div><div data-k="비고">인수요원</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">인수의장 요원비용 (선박 인도)</div><div data-k="금액" style="font-family:var(--font-mono);">USD 23,851</div><div data-k="비고">선박 인도 요원</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">Octopus 설치비용 (장비·DB) <span class="badge-new">UPD</span></div><div data-k="금액" style="font-family:var(--font-mono);">EUR 125,000 → <b>139,500</b></div><div data-k="비고"><span class="status ok"><span class="d"></span>집행</span> 예산 대비 +14,500 (111.6%)</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">Octopus 설치비용 (커미셔닝)</div><div data-k="금액" style="font-family:var(--font-mono);">₩40,000,000</div><div data-k="비고">보조설비 커미셔닝 비용</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">위성통신 시스템</div><div data-k="금액" style="font-family:var(--font-mono);">₩52,000,000</div><div data-k="비고">-</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">선박 PMS 포함 시스템 비용</div><div data-k="금액" style="font-family:var(--font-mono);">₩39,167,000</div><div data-k="비고">-</div></div>
-          <div class="crow" style="--cols:1.6fr 1fr 1.3fr;"><div class="main" data-k="항목">초기 승출비</div><div data-k="금액" style="font-family:var(--font-mono);">₩500,000,000</div><div data-k="비고">Delivery 3개월 전 집행 예정</div></div>
+        <div class="fx-tbl" id="fxNew">
+        <div class="iss-ctrl fx-ctrl">
+          <div class="tl2-filters fx-filter" style="margin-bottom:0;"><button class="tl2-filter active" data-f="all">전체 <span class="cnt"></span></button><button class="tl2-filter" data-f="plan">미집행 <span class="cnt"></span></button><button class="tl2-filter" data-f="done">집행 <span class="cnt"></span></button><button class="tl2-filter" data-f="KRW">KRW <span class="cnt"></span></button><button class="tl2-filter" data-f="USD">USD <span class="cnt"></span></button><button class="tl2-filter" data-f="EUR">EUR <span class="cnt"></span></button></div>
+          <div class="iss-keys fx-keys" role="group" aria-label="정렬 키"><span class="ik-lab">정렬</span><button type="button" class="ik" data-k="name">항목<i></i></button><button type="button" class="ik" data-k="act">금액<i></i></button><button type="button" class="ik" data-k="cur">원 통화<i></i></button></div>
         </div>
-        <details class="note-acc"><summary class="note-acc-h">상세 내용 · 출처<span class="note-acc-hint">펼치기</span></summary>
-        <p class="note">원화 소계 약 ₩708,633,800 + USD 45,291 (미집행) · EUR 예산 125,000 중 Octopus 장비·DB <b>EUR 139,500 집행</b>(261218 시트) → 누적 지급 비용 총 집계 EUR 항목으로 편입 · 나머지는 실제 집행 시점에 반영 예정</p>
+        <div class="ctable-head iss-head fx-head" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="sh" data-k="name" tabindex="0">항목<i></i></div><div class="sh" data-k="act" tabindex="0">금액 (원화)<i></i></div><div>상태</div><div class="sh" data-k="cur" tabindex="0">비고 (원 통화 · 적용 환율)<i></i></div></div>
+          <div class="ctable fx-list">
+            <div class="crow fx-row" data-cur="KRW" data-st="plan" data-ak="77466800" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">인수의장 요원비용 (인수점검+시운전)</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩77,466,800</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">원화(KRW) · 환율 미적용</span><br>인수요원</div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="plan" data-ak="29028902" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">인수의장 요원비용 (인수점검+시운전)</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩29,028,902</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">USD 21,440 × 1,353.96</span><br>인수요원</div></div>
+            <div class="crow fx-row" data-cur="USD" data-st="plan" data-ak="32293300" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">인수의장 요원비용 (선박 인도)</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩32,293,300</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">USD 23,851 × 1,353.96</span><br>선박 인도 요원</div></div>
+            <div class="crow fx-row" data-cur="EUR" data-st="done" data-ak="215146665" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">Octopus 설치비용 (장비·DB) <span class="badge-new">UPD</span></div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩215,146,665</div><div data-k="상태"><span class="status ok"><span class="d"></span>집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">EUR 139,500 × 1,542.27</span><br>예산 EUR 125,000 (₩192,783,750) 대비 +14,500 (111.6%) · 시트 261218</div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="plan" data-ak="40000000" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">Octopus 설치비용 (커미셔닝)</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩40,000,000</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">원화(KRW) · 환율 미적용</span><br>보조설비 커미셔닝 비용</div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="plan" data-ak="52000000" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">위성통신 시스템</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩52,000,000</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">원화(KRW) · 환율 미적용</span><br>—</div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="plan" data-ak="39167000" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">선박 PMS 포함 시스템 비용</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩39,167,000</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">원화(KRW) · 환율 미적용</span><br>—</div></div>
+            <div class="crow fx-row" data-cur="KRW" data-st="plan" data-ak="500000000" style="--cols:1.6fr 1fr .7fr 1.6fr;"><div class="main" data-k="항목">초기 승출비</div><div data-k="금액(원화)" style="font-family:var(--font-mono);">₩500,000,000</div><div data-k="상태"><span class="status warn"><span class="d"></span>미집행</span></div><div data-k="비고"><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);">원화(KRW) · 환율 미적용</span><br>Delivery 3개월 전 집행 예정</div></div>
+          </div>
+          <div class="fx-empty">해당 항목 없음</div>
+          <div class="crow fx-total" style="--cols:1.6fr 1fr .7fr 1.6fr;background:var(--bg-elev);border:1.5px solid var(--ink);margin-top:8px;"><div class="main" data-k="항목">합계 <span class="fx-tn" style="font-weight:400;color:var(--ink-faint);font-size:11.5px;"></span></div><div data-k="금액(원화)" class="fx-tv" style="font-family:var(--font-mono);font-weight:700;"></div><div data-k="상태"></div><div data-k="비고">적용 환율 USD/KRW 1,353.96 · EUR/KRW 1,542.27 (2026.09.27 기준, 실제 결제환율과 상이할 수 있음)</div></div>
+        </div>
+          <details class="note-acc"><summary class="note-acc-h">상세 내용 · 출처<span class="note-acc-hint">펼치기</span></summary>
+        <p class="note">원 통화 기준: 원화 ₩708,633,800 + USD 45,291 (미집행) + EUR 139,500 (Octopus 장비·DB 집행, 261218 시트 · 누적 지급 비용 총 집계 EUR 항목으로 편입) · 원화 환산 합계 ₩985,102,667 (미집행분 ₩769,956,002) · 환산 환율은 누적 지급 집계와 동일 기준(USD 1,353.96 · EUR 1,542.27) · 나머지는 실제 집행 시점에 반영 예정</p>
         <p class="src">출처: <sup class="fn"><a href="#fn12" style="color:inherit;text-decoration:none;">12</a></sup></p>
         </details>
 </div>
@@ -3341,6 +3357,14 @@ $('bkUps').innerHTML=Object.entries(ug).map(([u,a])=>{const w=a.reduce((s,x)=>s+
 .ovm-chart .lg i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 @media (max-width:560px){.ovm-kpis b{font-size:16px}.ov-mfg .ovm-bars .barrow{grid-template-columns:90px 1fr 52px}}
 /* 출처 접기 */
+.fx-ctrl{margin-bottom:12px}
+.fx-head .sh{cursor:pointer;user-select:none}
+.fx-head .sh i,.fx-keys .ik i{font-style:normal;font-size:9.5px;color:var(--blue)}
+.fx-keys .ik.on,.fx-head .sh.on{color:var(--ink)}
+.fx-empty{display:none;padding:18px;text-align:center;font-size:12px;color:var(--ink-faint)}
+.fx-empty.show{display:block}
+.fx-filter .cnt{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint)}
+@media (max-width:640px){.fx-keys{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.fx-keys::-webkit-scrollbar{display:none}.fx-keys .ik{flex:0 0 auto}.fx-filter{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.fx-filter .tl2-filter{flex:0 0 auto}}
 /* finance accordions (2026.12.18) */
 .fin-acc-list{display:flex;flex-direction:column;gap:12px}
 details.fin-acc{padding:0}
@@ -3573,4 +3597,40 @@ html.pc #layoutBtn .ic-mb{display:block}
 })();
 </script>
 <script>document.addEventListener('click',function(){setTimeout(function(){var h=document.querySelector('.srch-hit');if(!h)return;var d=h.closest('details');while(d){d.open=true;d=d.parentElement&&d.parentElement.closest('details');}},430);},true);</script>
+<script>
+(function(){
+  /* 금융 탭 표 필터·정렬 (항목별 예산 대비 실적 · 신조 추가비용) */
+  function init(id){
+    var box=document.getElementById(id); if(!box) return;
+    var list=box.querySelector('.fx-list'), rows=[].slice.call(list.querySelectorAll('.fx-row'));
+    var orig=rows.slice(), filt='all', sk=null, sd=1;
+    var txt=function(r){var c=r.querySelector('[data-k="항목"]');var t='';c.childNodes.forEach(function(n){if(n.nodeType===3)t+=n.textContent;else if(!(n.classList&&(n.classList.contains('badge-new')||n.classList.contains('tt-box'))))t+=n.textContent;});return t.replace(/^\s*└\s*/,'').trim();};
+    var ok=function(r,f){return f==='all'||r.dataset.cur===f||r.dataset.st===f;};
+    var cmp={name:function(a,b){return txt(a).localeCompare(txt(b),'ko');},
+      bud:function(a,b){return (+a.dataset.bk)-(+b.dataset.bk);},
+      act:function(a,b){return (+a.dataset.ak)-(+b.dataset.ak);},
+      pct:function(a,b){return (+a.dataset.pct)-(+b.dataset.pct);},
+      cur:function(a,b){return a.dataset.cur.localeCompare(b.dataset.cur)||((+b.dataset.ak)-(+a.dataset.ak));}};
+    var defDir={name:1,bud:-1,act:-1,pct:-1,cur:1};
+    function render(){
+      var arr=sk?rows.slice().sort(function(a,b){return cmp[sk](a,b)*sd;}):orig;
+      arr.forEach(function(r){list.appendChild(r);});
+      var shown=0,sum=0;
+      rows.forEach(function(r){var v=ok(r,filt);r.style.display=v?'':'none';if(v){shown++;sum+=(+r.dataset.ak||0);}});
+      box.querySelector('.fx-empty').classList.toggle('show',shown===0);
+      box.querySelectorAll('.fx-filter .tl2-filter').forEach(function(b){var c=b.querySelector('.cnt');if(c)c.textContent=rows.filter(function(r){return ok(r,b.dataset.f);}).length;});
+      var tv=box.querySelector('.fx-tv'); if(tv){tv.textContent='₩'+Math.round(sum).toLocaleString('en-US');box.querySelector('.fx-tn').textContent='('+shown+'건'+(filt==='all'?'':' · 필터 적용')+')';}
+      box.querySelectorAll('.fx-keys .ik, .fx-head .sh').forEach(function(el){var on=el.dataset.k===sk;el.classList.toggle('on',on);var i=el.querySelector('i');if(i)i.textContent=on?(sd>0?' ▲':' ▼'):'';el.setAttribute('aria-pressed',on?'true':'false');});
+    }
+    function setKey(k){if(k===sk){if(sd===defDir[k])sd=-sd;else{sk=null;}}else{sk=k;sd=defDir[k];}render();}
+    box.querySelectorAll('.fx-keys .ik, .fx-head .sh').forEach(function(el){
+      el.addEventListener('click',function(){setKey(el.dataset.k);});
+      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setKey(el.dataset.k);}});});
+    box.querySelectorAll('.fx-filter .tl2-filter').forEach(function(b){b.addEventListener('click',function(){
+      box.querySelectorAll('.fx-filter .tl2-filter').forEach(function(x){x.classList.remove('active');});b.classList.add('active');filt=b.dataset.f;render();});});
+    render();
+  }
+  try{init('fxBud');init('fxNew');}catch(e){}
+})();
+</script>
 </body></html>
