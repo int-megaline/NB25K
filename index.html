@@ -1109,6 +1109,7 @@ body.nav-lock{overflow:hidden;}
           </div>
           <div class="cp-tl-leg"><span><i class="sw win"></i>초기 인도 지정 기간</span><span><i class="sw own"></i>선주 통보 범위</span><span><i class="sw chr"></i>용선주 통보 범위</span><span><i class="sw free"></i>유예(무LD)</span><span><i class="sw ld"></i>지체상금</span><span><i class="mk sbc"></i>SBC 인도 12.28</span><span><i class="mk yard"></i>조선소 계획 12.30</span><span><i class="mk grace"></i>SBC 유예 01.29</span></div>
           <div class="cp-alert ok"><b>검토 포인트</b> — 인도 예고 통보 시나리오상 최종 인도일 범위는 2028.03.16 ~ 03.23로 좁혀짐. 최단(3.23) 지정 시에도 무LD 공급 한계 <b>2028.04.22</b>. 조선소 계획 인도 12.30 기준 <b>약 114일</b>, 신조 계약 유예 만료(01.29) 기준으로도 약 84일 여유 확보(산정). 조선소(Tongling) → 인도지(상하이·일조) 이동 기간 감안해도 여유 있음. 선주 첫 인도 예고 통보 기한 <b>2027.06.04</b>(27.12.01 기준 180일 전) 관리 필요.</div>
+          <div class="cp-lower"><div class="cp-col">
           <div class="cp-sub">주요 조건</div>
           <div class="ctable compact">
             <div class="crow" style="--cols:.9fr 2.1fr;"><div class="main" data-k="구분">계약 당사자</div><div data-k="내용">선주 ㈜티피아이메가라인 · 용선주 팬오션(Pan Ocean Co., Ltd.) · 2026.05.14 서울 체결</div></div>
@@ -1120,6 +1121,7 @@ body.nav-lock{overflow:hidden;}
             <div class="crow" style="--cols:.9fr 2.1fr;"><div class="main" data-k="구분">준거법 / 중재</div><div data-k="내용">영국법 · 런던 중재</div></div>
           </div>
 
+          </div><div class="cp-col">
           <div class="cp-sub">용선 기간별 용선료</div>
           <div class="barlist">
             <div class="barrow"><div>기본 3년</div><div class="bt"><span style="width:85.7%;background:var(--blue-soft);border:1px solid var(--blue-line);"></span></div><div class="num">$18,000</div></div>
@@ -1128,6 +1130,7 @@ body.nav-lock{overflow:hidden;}
             <div class="barrow"><div>Opt.3 +1년 <small style="color:var(--ink-faint)">선주동의</small></div><div class="bt"><span style="width:100%;background:var(--green-soft);border:1px solid var(--green-line);"></span></div><div class="num">$21,000</div></div>
           </div>
           <p class="note">기간 총 용선료(산정, 이익분배 제외): 기본 3년 <b>USD 19.71M</b> · 옵션 전부 행사 시 7년 누계 <b>USD 48.55M</b> (Opt.1 13.87M · Opt.2 7.30M · Opt.3 7.67M, 365일/년 기준)</p>
+          </div></div>
           <p class="src">출처: <sup class="fn"><a href="https://docs.google.com/document/d/1g_XeLvuISiWAdHiOzMyRoWJ2CMjbtFOA7vWypmZe9BQ/edit" target="_blank" rel="noopener" style="color:inherit;">1</a></sup> SUPPLYTIME 2017 계약서 주요 내용 정리 — <a href="https://docs.google.com/document/d/1g_XeLvuISiWAdHiOzMyRoWJ2CMjbtFOA7vWypmZe9BQ/edit" target="_blank" rel="noopener">Google Docs ↗</a> · <sup class="fn"><a href="https://drive.google.com/file/d/1gQ-JhdaEnz_VTwRja5d3CT4OEvsn6WV7/view" target="_blank" rel="noopener" style="color:inherit;">2</a></sup> SUPPLYTIME 2017_MEGA &amp; PAN CP_Final (2026.05.14) — <a href="https://drive.google.com/file/d/1gQ-JhdaEnz_VTwRja5d3CT4OEvsn6WV7/view" target="_blank" rel="noopener">Google Drive ↗</a> · 신조 인도일은 대시보드 마스터 일정 기준</p>
         </div>
       </details>
@@ -3477,6 +3480,9 @@ details.cp-acc:not([open])>summary::after{margin-left:0}
 .cp-g .cp-mk:hover,.cp-g .cp-g-bar:hover,.cp-g .tt:focus{z-index:5}
 .cp-alert.ok{background:var(--green-soft);border-left-color:var(--green)}
 @media (max-width:640px){.cp-g{grid-template-columns:92px minmax(0,1fr);column-gap:6px}.cp-g-l{font-size:10.5px}.cp-g-l small{font-size:9.5px}.cp-g .cp-g-bar>span:first-child{font-size:9px}.cp-g .tt .tt-box{width:190px}}
+html.pc .cp-lower{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0 28px;align-items:start}
+html.pc .cp-g{grid-template-columns:180px minmax(0,1fr)}
+html.pc .cp-kpi .v{font-size:21px}
 @media (max-width:900px){.cp-kpis{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.cp-acc-hint{display:none}.cp-kpi .v{font-size:16px}.cp-tl .cp-band>span:first-child{font-size:9.5px}.cp-tl .tt .tt-box{width:200px}}
 details.src-acc[open]>summary{margin-bottom:8px}
@@ -3573,7 +3579,7 @@ html.pc #layoutBtn .ic-mb{display:block}
   var WIDE='.tl2,.gantt,#gantt,.bk-map,#issList,#orgchart-embed,.kpis,.ap-kpis,.grid-4,.chg-card,.iss-keys';
   function colsOf(el){var m=(el.getAttribute('style')||'').match(/--cols:([^;]+)/);return m?m[1].trim().split(/\s+/).length:0;}
   function isWide(el){
-    if(el.matches('.ov-intro,#bkSection,.foot'))return true;
+    if(el.matches('.ov-intro,#bkSection,.foot,#cpSummary'))return true;
     var pid=el.closest('.panel')&&el.closest('.panel').id;if(pid==='orgchart'||pid==='issues')return true;
     if(el.matches(WIDE)||el.querySelector(WIDE))return true;
     var g=el.querySelectorAll('.grid-2,.grid-3');for(var i=0;i<g.length;i++){if(g[i].children.length>1)return true;}
@@ -3668,6 +3674,19 @@ html.pc #layoutBtn .ic-mb{display:block}
     render();
   }
   try{init('fxBud');init('fxNew');}catch(e){}
+})();
+</script>
+<script>
+/* 아코디언(details) 열고 닫을 때 클릭한 제목 위치 고정 — 상단 튐 방지 */
+(function(){
+  function sp(el){var p=el.parentElement;while(p&&p!==document.body){var o=getComputedStyle(p).overflowY;if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight)return p;p=p.parentElement;}return document.scrollingElement||document.documentElement;}
+  document.addEventListener('click',function(e){
+    var s=e.target.closest&&e.target.closest('summary');if(!s)return;
+    var sc=sp(s),y=s.getBoundingClientRect().top,n=0;
+    function fix(){var d=s.getBoundingClientRect().top-y;if(Math.abs(d)>1)sc.scrollTop+=d;}
+    function loop(){fix();if(++n<20)requestAnimationFrame(loop);}
+    requestAnimationFrame(loop);setTimeout(fix,120);setTimeout(fix,400);
+  },true);
 })();
 </script>
 </body></html>
