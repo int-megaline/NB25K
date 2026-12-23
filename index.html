@@ -3608,14 +3608,15 @@ html.pc #layoutBtn .ic-mb{display:block}
   function layout(){
     busy=true;var on=masonOn();
     document.querySelectorAll('.pager>.panel').forEach(function(panel){
-      var its=items(panel);
+      var its=items(panel),st=panel.scrollTop;
       its.forEach(function(it){it.style.gridRowEnd='';});
-      if(!on)return;
+      if(!on){if(panel.scrollTop!==st)panel.scrollTop=st;return;}
       its.forEach(function(it){
         if(getComputedStyle(it).display==='none'){return;}
         var h=it.getBoundingClientRect().height,mb=parseFloat(getComputedStyle(it).marginBottom)||0;
         it.style.gridRowEnd='span '+Math.max(1,Math.ceil((h+mb)/4));
       });
+      if(panel.scrollTop!==st)panel.scrollTop=st;
     });
     requestAnimationFrame(function(){busy=false;});
   }
